@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Scanner - Android</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .heart {
+            font-size: 60px;
+            color: #E91E63;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1 {
+            color: #E91E63;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .btn {
+            display: block;
+            background: linear-gradient(to right, #E91E63, #FF4081);
+            color: white;
+            padding: 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 20px 0;
+            transition: transform 0.3s;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        .steps {
+            text-align: left;
+            background: #FFF5F7;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        .step {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        .step-num {
+            background: #E91E63;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .warning {
+            background: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .qr-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            margin: 15px auto;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+            border: 2px dashed #ddd;
+            padding: 10px;
+        }
+        footer {
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+        .file-size {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Love Compatibility Scanner</h1>
+        <p>Testez votre compatibilité amoureuse pour la Saint-Valentin !</p>
+        
+        <!-- Bouton de téléchargement -->
+        <a href="love-scanner-android.apk" class="btn" download="LoveScanner.apk">
+            📱 TÉLÉCHARGER L'APPLICATION
+        </a>
+        
+        <div class="file-size">Android 5.0+ • 44.6 MB • Version 1.0</div>
+        
+        <!-- QR Code -->
+        <div class="qr-container">
+            <p><strong>OU</strong> scannez avec votre téléphone :</p>
+            <div class="qr-code" id="qrCode">
+                <div style="text-align: center;">
+                    <div style="font-size: 40px;">📱</div>
+                    <div style="font-size: 12px; margin-top: 10px;">Scannez-moi avec<br>votre appareil photo</div>
+                </div>
+            </div>
+            <p><small>Ouvrez l'appareil photo et pointez vers l'écran</small></p>
+        </div>
+        
+        <!-- Étapes d'installation -->
+        <div class="steps">
+            <h3 style="margin-top: 0; color: #E91E63;">Comment installer :</h3>
+            <div class="step">
+                <div class="step-num">1</div>
+                <div><strong>Téléchargez</strong> le fichier .apk</div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div><strong>Ouvrez</strong> le fichier téléchargé</div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div><strong>Autorisez</strong> "Sources inconnues" si demandé</div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div><strong>Installez</strong> et lancez l'application !</div>
+            </div>
+        </div>
+        
+        <!-- Avertissement sécurité -->
+        <div class="warning">
+            <strong>⚠️ Important :</strong><br>
+            • Android affichera un avertissement (normal)<br>
+            • Autorisez "Sources inconnues" dans Paramètres → Sécurité<br>
+            • L'application est 100% sécurisée
+        </div>
+        
+        <footer>
+            © 2025 Love Scanner • Créé pour la Saint-Valentin
+        </footer>
+    </div>
+    
+    <script>
+        // Quand la page charge
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUrl = window.location.href;
+            const apkUrl = currentUrl.endsWith('/') ? currentUrl + 'love-scanner-android.apk' : currentUrl.replace(/index\.html$/, '') + 'love-scanner-android.apk';
+            
+            // Affiche l'URL pour le QR Code
+            const qrText = apkUrl;
+            document.getElementById('qrCode').innerHTML = 
+                `<div style="text-align: center; padding: 10px;">
+                    <div style="font-size: 32px;">📲</div>
+                    <div style="font-size: 11px; margin-top: 10px; word-break: break-all;">
+                        ${qrText.length > 50 ? qrText.substring(0, 50) + '...' : qrText}
+                    </div>
+                </div>`;
+            
+            // Détection Android
+            const isAndroid = /android/i.test(navigator.userAgent);
+            if (isAndroid) {
+                const subtitle = document.querySelector('p');
+                subtitle.innerHTML += '<br><span style="color:#4CAF50;font-weight:bold;font-size:14px;">✓ Votre téléphone est compatible</span>';
+            }
+            
+            // Ajoute un événement au bouton
+            const downloadBtn = document.querySelector('.btn');
+            downloadBtn.addEventListener('click', function() {
+                // Animation de clic
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Message de confirmation
+                setTimeout(() => {
+                    if (isAndroid) {
+                        alert('✅ Téléchargement commencé !\n\nOuvrez le fichier .apk après téléchargement.');
+                    }
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
